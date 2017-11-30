@@ -1,1 +1,1 @@
-Welcome to the newtondns wiki!
+Start here! https://github.com/eglute/newtondns/wiki/Designate-Neutron-Integration-with-Bind9
