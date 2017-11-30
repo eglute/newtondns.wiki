@@ -6,7 +6,7 @@ Install Newton Designate on OSA
 5. (if not ready yet) deploy bind server on separate VM
 6. Configure Designate Pools (will need bind server info)
 7. Run ansible bits
-8. Verify bind + designate connectivity
+8. [Verify bind + designate connectivity](https://github.com/eglute/newtondns/wiki/Troubleshooting-bind-designate-integration)
 9. Configure Neutron to use Designate
 10. Run Neutron playbooks
 11. Test Neutron with Designate
