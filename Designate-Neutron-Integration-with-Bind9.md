@@ -1,0 +1,13 @@
+Install Newton Designate on OSA
+1. Cherry pick newton Designate playbooks in /opt/openstack-ansible
+1.1 Resolve cherry pick conflicts
+2. Checkout designate role in /etc/ansible
+3. Patch bugs
+4. Configure user secrets
+5. (if not ready yet) deploy bind server on separate VM
+6. Configure Designate Pools (will need bind server info)
+7. Run ansible bits
+8. Verify bind + designate connectivity
+9. Configure Neutron to use Designate
+10. Run Neutron playbooks
+11. Test Neutron with Designate
