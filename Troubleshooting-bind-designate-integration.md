@@ -30,3 +30,5 @@ server is up and running
 root@aio1-designate-container-d2932da7:/etc/designate# 
 ```
 Where 172.29.249.114 is our bind server.
+
+Logs for Bind server by default are in /var/log/syslog, unless configured differently. If there are issues with bind server configuration or bind ACLs, they may be revealed in the logs.
