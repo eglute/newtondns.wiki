@@ -1,7 +1,32 @@
-# # Troubleshooting bind+designate integration
+# Troubleshooting bind+designate integration
 
-## # On the bind server:
-Dump all the zones, output will be in `/var/cache/bind` directory
+## On the bind server:
+Dump all the zones, output will be in `/var/cache/bind` directory:
 ```
 rndc dumpdb -all
 ```
+If bind+designate integration is working correctly, zones similar to `slave.example.com.471bc83a-d58f-4270-ac69-8f747b6760c81` should show up in `/var/cache/bind` directory after they have been created through designate.
+
+## On the designate container:
+Where designate is running, make sure rndc can communicate to the bind server. Both designate and bind servers should have the same rndc key setup. The key must have proper permissions, so execute `chmod 640 key`. 
+Test RNDC communications from where designate is running:
+```
+rndc -s 172.29.249.114 -p 953 -k /etc/designate/rndc.key status
+version: BIND 9.10.3-P4-Ubuntu <id:ebd72b3>
+boot time: Thu, 16 Nov 2017 20:33:19 GMT
+last configured: Fri, 17 Nov 2017 18:49:30 GMT
+CPUs found: 4
+worker threads: 4
+UDP listeners per interface: 2
+number of zones: 11
+debug level: 0
+xfers running: 0
+xfers deferred: 0
+soa queries in progress: 0
+query logging is OFF
+recursive clients: 0/0/1000
+tcp clients: 0/100
+server is up and running
+root@aio1-designate-container-d2932da7:/etc/designate# 
+```
+Where 172.29.249.114 is our bind server.
