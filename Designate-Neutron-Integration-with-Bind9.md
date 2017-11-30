@@ -1,6 +1,5 @@
 Install Newton Designate on OSA
-1. Cherry pick newton Designate playbooks in /opt/openstack-ansible
-1.1 Resolve cherry pick conflicts
+1. Cherry pick newton Designate playbooks in /opt/openstack-ansible. Resolve cherry pick conflicts
 2. Checkout designate role in /etc/ansible
 3. Patch bugs
 4. Configure user secrets
