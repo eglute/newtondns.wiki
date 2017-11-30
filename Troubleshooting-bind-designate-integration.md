@@ -7,6 +7,14 @@ rndc dumpdb -all
 ```
 If bind+designate integration is working correctly, zones similar to `slave.example.com.471bc83a-d58f-4270-ac69-8f747b6760c81` should show up in `/var/cache/bind` directory after they have been created through designate.
 
+If there are issues with stale entries or otherwise messed up bind entries, try flushing the cache:
+```
+rndc flush
+```
+More info: https://deepthought.isc.org/article/AA-01002/0/How-do-I-flush-or-delete-incorrect-records-from-my-recursive-server-cache.html
+
+Logs for Bind server by default are in /var/log/syslog, unless configured differently. If there are issues with bind server configuration or bind ACLs, they may be revealed in the logs.
+
 ## On the designate container:
 Where designate is running, make sure rndc can communicate to the bind server. Both designate and bind servers should have the same rndc key setup. The key must have proper permissions, so execute `chmod 640 key`. 
 Test RNDC communications from where designate is running:
@@ -31,4 +39,3 @@ root@aio1-designate-container-d2932da7:/etc/designate#
 ```
 Where 172.29.249.114 is our bind server.
 
-Logs for Bind server by default are in /var/log/syslog, unless configured differently. If there are issues with bind server configuration or bind ACLs, they may be revealed in the logs.
