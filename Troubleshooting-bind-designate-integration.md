@@ -1,6 +1,7 @@
 # Troubleshooting bind+designate integration
 
 ## On the bind server:
+### Bind Cache
 Dump all the zones, output will be in `/var/cache/bind` directory:
 ```
 rndc dumpdb -all
@@ -13,7 +14,12 @@ rndc flush
 ```
 More info: https://deepthought.isc.org/article/AA-01002/0/How-do-I-flush-or-delete-incorrect-records-from-my-recursive-server-cache.html
 
+### Bind Logs
 Logs for Bind server by default are in /var/log/syslog, unless configured differently. If there are issues with bind server configuration or bind ACLs, they may be revealed in the logs.
+
+### Bind Config
+named.conf example
+named.conf.options example
 
 ## On the designate container:
 Where designate is running, make sure rndc can communicate to the bind server. Both designate and bind servers should have the same rndc key setup. The key must have proper permissions, so execute `chmod 640 key`. 
