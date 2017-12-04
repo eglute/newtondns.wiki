@@ -66,3 +66,4 @@ If in doubt, check what pools.yaml file is being used by running the following:
 ```
 ./designate-manage pool generate_file --file /tmp/pools.yaml
 ```
+The pools.yaml file should be similar to: https://github.com/eglute/newtondns/wiki/Sample-pools.yaml
