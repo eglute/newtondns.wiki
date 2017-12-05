@@ -5,7 +5,7 @@ Install Newton Designate on OSA
 4. (if not ready yet) deploy bind server on separate VM
 5. Configure [Designate Pools](https://github.com/eglute/newtondns/wiki/Sample-pools.yaml) (will need bind server info) in file `/etc/ansible/roles/os_designate/defaults/main.yml` under `designate_pools_yaml` section.
 6. [Run ansible bits](https://github.com/eglute/newtondns/wiki/Ansible-commands-to-add-new-service)
-7. Finish configuring designate
+7. [Finish configuring designate](https://github.com/eglute/newtondns/wiki/Finish-configuring-designate) 
 8. [Verify bind + designate connectivity](https://github.com/eglute/newtondns/wiki/Troubleshooting-bind-designate-integration)
 9. Configure Neutron to use Designate
 10. Run Neutron playbooks
