@@ -30,3 +30,5 @@ Untracked files:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
+
+**You will need to update pool info with your own values.**
