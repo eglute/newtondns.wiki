@@ -46,6 +46,12 @@ root@aio1-designate-container-d2932da7:/etc/designate#
 ```
 Where 172.29.249.114 is our bind server.
 
+### Adding zones manually
+If designate is issuing rndc commands but nothing appears to be happening, try running rndc addzone command manually from the designate server. There probably will be a command to copy from designate logs, try running that. The format should be similar to:
+```
+rndc -s <bind ip> -p 953 -k /etc/bind/rndc1.key addzone example.net  '{ type slave; masters { <designate container ip> port 5354;}; file "slave.example.net.f46fc57e-c46b-4af2-a526-ba2b58b6e1e0"; };'
+```
+
 ### Deleting zombie zones
 If there appears a zone that keeps trying to transfer to bind server, but nothing in designate, from designate container delete the zone:
 ```
