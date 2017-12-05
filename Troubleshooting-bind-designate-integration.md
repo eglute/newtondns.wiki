@@ -18,8 +18,12 @@ More info: https://deepthought.isc.org/article/AA-01002/0/How-do-I-flush-or-dele
 Logs for Bind server by default are in /var/log/syslog, unless configured differently. If there are issues with bind server configuration or bind ACLs, they may be revealed in the logs.
 
 ### Bind Config
-named.conf example
-named.conf.options example
+named.conf and named.conf.options examples here: https://github.com/eglute/newtondns/wiki/Setting-up-bind9-server-to-work-with-Designate
+
+### Useful links
+Zone transfer: http://www.zytrax.com/books/dns/ch7/xfer.html#request-ixfr
+Bind Refused from non-master: http://gregsowell.com/?p=172
+Bind disable ipv6: https://gir.me.uk/posts/disabling-bind9-ipv6-on-debian-8-0-ubuntu-lts-16-04.html
 
 ## On the designate container:
 ### Verify Designate+Bind connectivity: 
@@ -75,3 +79,13 @@ If in doubt, check what pools.yaml file is being used by running the following:
 ./designate-manage pool generate_file --file /tmp/pools.yaml
 ```
 The pools.yaml file should be similar to: https://github.com/eglute/newtondns/wiki/Sample-pools.yaml
+
+### Restart All Designate Services:
+```
+systemctl restart designate-sink; 
+systemctl restart designate-worker; 
+systemctl restart designate-central; 
+systemctl restart designate-producer; 
+systemctl restart designate-api; 
+systemctl restart designate-mdns;
+```
