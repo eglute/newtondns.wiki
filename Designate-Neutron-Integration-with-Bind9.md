@@ -10,3 +10,5 @@ Install Newton Designate on OSA
 9. [Configure Neutron to use Designate](https://docs.openstack.org/newton/networking-guide/config-dns-int.html)
 10. Run Neutron playbooks
 11. [Test Neutron with Designate](https://docs.openstack.org/newton/networking-guide/config-dns-int.html#use-case-3-floating-ips-are-published-in-the-external-dns-service)
+
+Bonus: Video on how it all works: Video on neutron+designate integration: https://www.openstack.org/videos/austin-2016/integration-of-neutron-nova-and-designate-how-to-use-it-and-how-to-configure-it
