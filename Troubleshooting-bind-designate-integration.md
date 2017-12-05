@@ -22,6 +22,7 @@ named.conf example
 named.conf.options example
 
 ## On the designate container:
+### Verify Designate+Bind connectivity: 
 Where designate is running, make sure rndc can communicate to the bind server. Both designate and bind servers should have the same rndc key setup. The key must have proper permissions, so execute `chmod 640 key`. 
 Test RNDC communications from where designate is running:
 ```
@@ -45,6 +46,7 @@ root@aio1-designate-container-d2932da7:/etc/designate#
 ```
 Where 172.29.249.114 is our bind server.
 
+### Deleting zombie zones
 If there appears a zone that keeps trying to transfer to bind server, but nothing in designate, from designate container delete the zone:
 ```
 rndc -s <bind ip> -p 953 -k /etc/bind/rndc.key delzone -clean example.com
@@ -53,7 +55,7 @@ where the format for the command above is as follows:
 ```
 rndc -s <bind ip> -p 953 -k <rndc key> delzone -clean <zone to delete>
 ```
-
+### [Drop Designate database](https://xkcd.com/327/) 
 If things go terribly wrong, and nothing appears to work, do the following:
 1. Drop Designate database. To do, connect to utility container, use mysql CLI to do the dropping.
 2. Re-run Designate playbook.
