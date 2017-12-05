@@ -37,3 +37,6 @@ options {
 }
 ```
 **For prod I would suggest changing `any` to actual IPs or ACLs.**
+
+By default, logs go to `/var/log/syslog`.
+Slave zones will be created in `/var/cache/bind` when Designate adds a zone.
