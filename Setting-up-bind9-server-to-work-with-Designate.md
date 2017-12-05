@@ -40,3 +40,8 @@ options {
 
 By default, logs go to `/var/log/syslog`.
 Slave zones will be created in `/var/cache/bind` when Designate adds a zone.
+
+### Useful links
+Zone transfer: http://www.zytrax.com/books/dns/ch7/xfer.html#request-ixfr
+Bind Refused from non-master: http://gregsowell.com/?p=172
+Bind disable ipv6: https://gir.me.uk/posts/disabling-bind9-ipv6-on-debian-8-0-ubuntu-lts-16-04.html
