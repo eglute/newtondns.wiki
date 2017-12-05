@@ -6,7 +6,7 @@ git checkout stable/ocata
 ```
 Apply patch:
 ```
-wget https://github.com/eglute/newtondns/blob/master/role-patch
+wget https://raw.githubusercontent.com/eglute/newtondns/master/role-patch
 git apply role-patch
 git status
 ```
