@@ -47,6 +47,7 @@ Next, download [playbook-patch](https://github.com/eglute/newtondns/blob/master/
 cd /opt/openstack-ansible
 wget https://raw.githubusercontent.com/eglute/newtondns/master/playbook-patch
 git apply playbook-patch 
+git status
 ```
 
 After the patch is applied, git status should show the following:
