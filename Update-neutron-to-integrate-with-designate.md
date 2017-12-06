@@ -24,4 +24,4 @@ Add **dns** to **ML2** extension to /etc/ansible/roles/os_neutron/templates/plug
 ```
 extension_drivers = port_security{% if 'qos' in neutron_plugin_base %},qos{% endif %},dns
 ```
-
+More info here: https://docs.openstack.org/newton/networking-guide/config-dns-int.html
