@@ -7,8 +7,9 @@ Install Newton Designate on OSA
 6. [Run ansible bits](https://github.com/eglute/newtondns/wiki/Ansible-commands-to-add-new-service)
 7. [Finish configuring designate](https://github.com/eglute/newtondns/wiki/Finish-configuring-designate) 
 8. [Verify bind + designate connectivity](https://github.com/eglute/newtondns/wiki/Troubleshooting-bind-designate-integration#on-the-designate-container)
-9. [Configure Neutron to use Designate](https://docs.openstack.org/newton/networking-guide/config-dns-int.html)
-10. Run Neutron playbooks
+9. [Configure Neutron to use Designate](https://github.com/eglute/newtondns/wiki/Update-neutron-to-integrate-with-designate)
+10. Run Neutron playbooks (openstack-ansible os-neutron-install.yml )
 11. [Test Neutron with Designate](https://docs.openstack.org/newton/networking-guide/config-dns-int.html#use-case-3-floating-ips-are-published-in-the-external-dns-service)
+12. Deploy designator on bind server: https://github.com/eglute/designator
 
 Bonus: Video on how it all works: Video on neutron+designate integration: https://www.openstack.org/videos/austin-2016/integration-of-neutron-nova-and-designate-how-to-use-it-and-how-to-configure-it
