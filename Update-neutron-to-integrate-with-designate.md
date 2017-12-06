@@ -22,6 +22,6 @@ cafile = "{{ haproxy_user_ssl_cert }}"
 
 Add **dns** to **ML2** extension to /etc/ansible/roles/os_neutron/templates/plugins/ml2/ml2_conf.ini.j2:
 ```
-extension_drivers = port_security{% if 'qos' in neutron_plugin_base %},qos{% endif %},**dns**
+extension_drivers = port_security{% if 'qos' in neutron_plugin_base %},qos{% endif %},dns
 ```
 
