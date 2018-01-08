@@ -3,7 +3,7 @@ Install Newton Designate on OSA
 2. [Checkout designate role in /etc/ansible](https://github.com/eglute/newtondns/wiki/Checkout-designate-role)
 3. Configure user secrets, insert the following entries (with your own very secret secrets) into [user_secrets.yml](https://github.com/eglute/newtondns/blob/master/insert%20user_secrets.yml) 
 4. (if not ready yet) deploy bind server on separate VM
-5. Update openstack_user_config.
+5. Update [openstack_user_config](https://github.com/eglute/newtondns/wiki/Update-openstack_user_config).
 6. [Run ansible bits](https://github.com/eglute/newtondns/wiki/Ansible-commands-to-add-new-service)
 7. Configure [Designate Pools](https://github.com/eglute/newtondns/wiki/Sample-pools.yaml) (will need bind server info) in file `/etc/ansible/roles/os_designate/defaults/main.yml` under `designate_pools_yaml` section.
 8. Re-run designate playbook.
