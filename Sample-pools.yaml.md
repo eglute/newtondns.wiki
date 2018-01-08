@@ -27,7 +27,7 @@
 ```
 May need to re-run designate-manage pool command.
 
-Go to /openstack/venvs/designate-r14.4.0/bin or similar and run the following:
+Go to `/openstack/venvs/designate-r14.4.0/bin` or similar and run the following:
 ```
 ./designate-manage pool update
 ```
