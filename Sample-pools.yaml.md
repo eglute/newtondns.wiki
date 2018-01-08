@@ -1,4 +1,5 @@
 ```
+designate_pools_yaml:
 -   attributes: {}
     description: Default BIND9 Pool
     name: default
