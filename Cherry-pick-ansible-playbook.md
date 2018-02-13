@@ -1,4 +1,4 @@
-In `/opt/openstack-ansible/playbooks` directory cherry pick newton ansible designate playbook:
+In `/opt/openstack-ansible` directory cherry pick newton ansible designate playbook:
 ```
 git cherry-pick 835bec6c3656151deaa8632c2772f638095eb7ae
 ```
@@ -11,6 +11,7 @@ playbooks/vars/configs/haproxy_config.yml
 ```
 Once resolved, do:
 ```
+cd /opt/openstack-ansible
 git add ansible-role-requirements.yml
 git add  doc/source/developer-docs/advanced-role-docs.rst
 git add etc/openstack_deploy/user_secrets.yml
