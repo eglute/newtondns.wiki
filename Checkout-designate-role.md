@@ -32,3 +32,6 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 **You will need to update pool info with your own values.**
+
+
+Next: [update secrets.](https://github.com/eglute/newtondns/blob/master/insert%20user_secrets.yml)
