@@ -1,4 +1,4 @@
-Cherry pick newton ansible designate playbook:
+In `/opt/openstack-ansible/playbooks` directory cherry pick newton ansible designate playbook:
 ```
 git cherry-pick 835bec6c3656151deaa8632c2772f638095eb7ae
 ```
