@@ -19,11 +19,16 @@ Assign it a floating IP. Bind server will need to talk to the designate containe
 Create or update security groups to allow ssh, TCP, UDP to the Bind server. 
 
 Ports opened should be as follows:
-[insert ports]
+[todo: insert ports]
 
 
 Connect to the bind server:
 ```
 ssh -i dnskey.pem ubuntu@172.29.249.114
 ```
+
+On a bind server:
+```
+apt-get update
+apt-get install bind9 bind9utils bind9-doc
 
