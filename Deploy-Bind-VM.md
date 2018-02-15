@@ -50,4 +50,53 @@ include "/etc/bind/named.conf.options";
 include "/etc/bind/named.conf.local";
 include "/etc/bind/named.conf.default-zones";
 ```
+Update `named.conf.options` file.
+```
 vi named.conf.options
+```
+
+Sample `named.conf.options`:
+```
+acl "trusted" {
+        localhost;    # ns1 - can be set to localhost
+        172.29.248.0/22;  # public subnet
+        192.168.74.0/28;
+        10.255.255.105;
+        172.29.236.203;
+        172.29.248.100;
+        172.29.238.211;
+        172.29.236.100;
+        10.182.1.116;
+        172.29.237.130;
+};
+options {
+        directory "/var/cache/bind";
+        allow-new-zones yes;
+        request-ixfr no;
+        allow-query { trusted; };
+        allow-notify { 172.29.248.100; 172.29.237.130; };
+        allow-update { any; };
+        recursion no;
+        listen-on { any; };
+        // If there is a firewall between you and nameservers you want
+        // to talk to, you may need to fix the firewall to allow multiple
+        // ports to talk.  See http://www.kb.cert.org/vuls/id/800113
+
+        // If your ISP provided one or more IP addresses for stable
+        // nameservers, you probably want to use them as forwarders.
+        // Uncomment the following block, and insert the addresses replacing
+        // the all-0's placeholder.
+
+        // forwarders {
+        //      0.0.0.0;
+        // };
+
+        //========================================================================
+        // If BIND logs error messages about the root key being expired,
+        // you will need to update your keys.  See https://www.isc.org/bind-keys
+        //========================================================================
+        dnssec-validation auto;
+
+        auth-nxdomain no;    # conform to RFC1035
+};
+```
