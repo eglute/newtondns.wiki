@@ -1,4 +1,4 @@
-Add something similar to this in openstack_user_config, change node names and ips as appropriate:
+Add something similar to this in `/etc/openstack_deploy/openstack_user_config.yml`, change node names and ips as appropriate:
 
 ```
 dnsaas_hosts:
