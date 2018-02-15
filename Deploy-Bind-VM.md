@@ -15,7 +15,15 @@ nova boot --image ubuntu-xenial --flavor ubuntu1604 --nic net-id=56813a5a-c330-4
 ```
 
 Assign it a floating IP. Bind server will need to talk to the designate containers directly.
+
+Create or update security groups to allow ssh, TCP, UDP to the Bind server. 
+
+Ports opened should be as follows:
+[insert ports]
+
+
 Connect to the bind server:
 ```
 ssh -i dnskey.pem ubuntu@172.29.249.114
-``
+```
+
