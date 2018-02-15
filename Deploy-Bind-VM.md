@@ -31,4 +31,23 @@ On a bind server:
 ```
 apt-get update
 apt-get install bind9 bind9utils bind9-doc
+cd /etc/bind
+rndc-confgen -a -k designate-sha -c rndc1.key -r /dev/urandom -A hmac-sha512
+chmod 640 rndc1.key
+vi named.conf
+```
 
+Sample named.conf:
+```
+include "/etc/bind/rndc1.key";
+controls {
+        inet 127.0.0.1 port 953 allow { localhost; } keys { "designate-sha"; };
+        inet 192.168.74.7 port 953  allow { any; } keys { "designate-sha"; };
+        inet 192.168.74.7 port 953  allow { 172.29.237.130; } keys { "designate-sha"; };
+};
+
+include "/etc/bind/named.conf.options";
+include "/etc/bind/named.conf.local";
+include "/etc/bind/named.conf.default-zones";
+```
+vi named.conf.options
