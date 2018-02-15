@@ -100,3 +100,12 @@ options {
         auth-nxdomain no;    # conform to RFC1035
 };
 ```
+
+Check for errors by running ` named-checkconf named.conf.options `.
+Restart bind `service bind9 restart`.
+Check things: `dig @192.168.74.7 google.com`. 
+By default, logs for bind9 can be found in `/var/log/syslog`.
+
+
+
+
