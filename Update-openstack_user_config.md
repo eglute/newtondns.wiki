@@ -6,7 +6,7 @@ dnsaas_hosts:
     ip: 172.29.236.100
 ```
 
-This should create `/etc/openstack_deploy/conf.d/designate.yml` that looks similar to this with the above input:
+After running playbooks, this should create `/etc/openstack_deploy/conf.d/designate.yml` that looks similar to this with the above input:
 
 ```
 ---
